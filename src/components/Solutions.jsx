@@ -56,7 +56,7 @@ const SERVICES = [
   },
   {
     id: "niche",
-    title: "Скрытая ниша для штор",
+    title: "Скрытые карнизы и ниши",
     cta: "Смотреть работы →",
     image: NISHI_COVER.src,
     position: "62% 48%",
@@ -320,13 +320,13 @@ function Solutions() {
         returnFocusRef={visionTriggerRef}
       />
       <FloatingGalleryModal
-        key={floatingGalleryKey}
+        key={`floating-${floatingGalleryKey}`}
         open={floatingOpen}
         onClose={closeFloatingGallery}
         returnFocusRef={floatingTriggerRef}
       />
       <ServiceGalleryModal
-        key={tenevyeGalleryKey}
+        key={`tenevye-${tenevyeGalleryKey}`}
         open={tenevyeOpen}
         onClose={closeTenevyeGallery}
         returnFocusRef={tenevyeTriggerRef}
@@ -335,7 +335,7 @@ function Solutions() {
         items={TENEVYE_GALLERY}
       />
       <ServiceGalleryModal
-        key={lightLinesGalleryKey}
+        key={`light-lines-${lightLinesGalleryKey}`}
         open={lightLinesOpen}
         onClose={closeLightLinesGallery}
         returnFocusRef={lightLinesTriggerRef}
@@ -344,7 +344,7 @@ function Solutions() {
         items={LIGHT_LINES_GALLERY}
       />
       <ServiceGalleryModal
-        key={tracksGalleryKey}
+        key={`tracks-${tracksGalleryKey}`}
         open={tracksOpen}
         onClose={closeTracksGallery}
         returnFocusRef={tracksTriggerRef}
@@ -353,11 +353,11 @@ function Solutions() {
         items={TRACKS_GALLERY}
       />
       <ServiceGalleryModal
-        key={nishiGalleryKey}
+        key={`nishi-${nishiGalleryKey}`}
         open={nishiOpen}
         onClose={closeNishiGallery}
         returnFocusRef={nishiTriggerRef}
-        title="Скрытые ниши"
+        title="Скрытые карнизы и ниши"
         lead="Скрытые ниши позволяют аккуратно разместить карниз: крепления остаются за потолком, а шторы становятся частью интерьера"
         items={NISHI_GALLERY}
       />
