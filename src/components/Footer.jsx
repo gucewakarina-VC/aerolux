@@ -8,6 +8,7 @@ import {
   TELEGRAM_BLOG_URL,
 } from "../data/contacts.js";
 import { asset, homePath } from "../utils/asset.js";
+import MaxIcon from "./MaxIcon.jsx";
 import TelegramIcon from "./TelegramIcon.jsx";
 import "./Footer.css";
 
@@ -95,6 +96,7 @@ function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
+                    <MaxIcon className="site-footer__max-blog-icon" />
                     <span>Наш блог в MAX</span>
                   </a>
                 ) : null}

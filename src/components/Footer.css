@@ -175,8 +175,12 @@
   color: var(--accent);
 }
 
-.site-footer__telegram-icon {
-  flex-shrink: 0;
+.site-footer__telegram-icon,
+.site-footer__max-blog-icon {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
   color: var(--accent);
 }
 
