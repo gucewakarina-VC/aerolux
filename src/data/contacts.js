@@ -27,6 +27,12 @@ export const MAX_URL =
 
 export const hasMaxLink = Boolean(MAX_URL?.trim());
 
+/** Public AeroLux channel in MAX. Not a personal chat. */
+export const MAX_BLOG_URL =
+  "https://max.ru/join/kaUcDrltkUui6IGTuxe-C_ExKjlyDzW_de9u5AjT-8g";
+
+export const hasMaxBlog = Boolean(MAX_BLOG_URL?.trim());
+
 /** Public AeroLux Telegram blog. */
 export const TELEGRAM_BLOG_URL = "https://t.me/PotolkiAeroLux";
 

@@ -1,6 +1,8 @@
 import {
+  hasMaxBlog,
   hasMaxLink,
   hasTelegramBlog,
+  MAX_BLOG_URL,
   MAX_URL,
   PHONES,
   TELEGRAM_BLOG_URL,
@@ -73,16 +75,30 @@ function Footer() {
                 Написать в MAX
               </a>
             ) : null}
-            {hasTelegramBlog ? (
-              <a
-                className="site-footer__telegram"
-                href={TELEGRAM_BLOG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <TelegramIcon className="site-footer__telegram-icon" />
-                <span>Наш блог в Telegram</span>
-              </a>
+            {hasTelegramBlog || hasMaxBlog ? (
+              <div className="site-footer__blogs">
+                {hasTelegramBlog ? (
+                  <a
+                    className="site-footer__telegram"
+                    href={TELEGRAM_BLOG_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <TelegramIcon className="site-footer__telegram-icon" />
+                    <span>Наш блог в Telegram</span>
+                  </a>
+                ) : null}
+                {hasMaxBlog ? (
+                  <a
+                    className="site-footer__max-blog"
+                    href={MAX_BLOG_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Наш блог в MAX</span>
+                  </a>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </div>
