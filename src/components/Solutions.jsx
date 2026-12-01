@@ -5,8 +5,10 @@ import {
   LIGHT_LINES_GALLERY,
 } from "../data/lightLinesGallery.js";
 import { NISHI_COVER, NISHI_GALLERY } from "../data/nishiGallery.js";
+import { FABRIC_COVER, FABRIC_GALLERY } from "../data/fabricGallery.js";
 import { TENEVYE_COVER, TENEVYE_GALLERY } from "../data/tenevyeGallery.js";
 import { TRACKS_COVER, TRACKS_GALLERY } from "../data/tracksGallery.js";
+import { WALLS_COVER, WALLS_GALLERY } from "../data/wallsGallery.js";
 import { asset } from "../utils/asset.js";
 import FloatingGalleryModal from "./FloatingGalleryModal.jsx";
 import ServiceGalleryModal from "./ServiceGalleryModal.jsx";
@@ -78,18 +80,22 @@ const SERVICES = [
   {
     id: "walls",
     title: "Натяжные стены",
-    image: asset("/images/stretch-walls.png"),
-    position: "center 58%",
-    width: 1280,
-    height: 920,
+    cta: "Смотреть работы →",
+    image: WALLS_COVER.src,
+    position: "62% 55%",
+    width: WALLS_COVER.width,
+    height: WALLS_COVER.height,
+    opensWallsGallery: true,
   },
   {
     id: "fabric",
     title: "Тканевые потолки",
-    image: asset("/images/fabric-ceiling.png"),
-    position: "center 32%",
-    width: 1280,
-    height: 860,
+    cta: "Смотреть работы →",
+    image: FABRIC_COVER.src,
+    position: "50% 40%",
+    width: FABRIC_COVER.width,
+    height: FABRIC_COVER.height,
+    opensFabricGallery: true,
   },
 ];
 
@@ -105,12 +111,18 @@ function Solutions() {
   const [tracksGalleryKey, setTracksGalleryKey] = useState(0);
   const [nishiOpen, setNishiOpen] = useState(false);
   const [nishiGalleryKey, setNishiGalleryKey] = useState(0);
+  const [wallsOpen, setWallsOpen] = useState(false);
+  const [wallsGalleryKey, setWallsGalleryKey] = useState(0);
+  const [fabricOpen, setFabricOpen] = useState(false);
+  const [fabricGalleryKey, setFabricGalleryKey] = useState(0);
   const visionTriggerRef = useRef(null);
   const floatingTriggerRef = useRef(null);
   const tenevyeTriggerRef = useRef(null);
   const lightLinesTriggerRef = useRef(null);
   const tracksTriggerRef = useRef(null);
   const nishiTriggerRef = useRef(null);
+  const wallsTriggerRef = useRef(null);
+  const fabricTriggerRef = useRef(null);
 
   useEffect(() => {
     const openFromHash = () => {
@@ -171,6 +183,22 @@ function Solutions() {
   };
 
   const closeNishiGallery = () => setNishiOpen(false);
+
+  const openWallsGallery = (event) => {
+    wallsTriggerRef.current = event.currentTarget;
+    setWallsGalleryKey((value) => value + 1);
+    setWallsOpen(true);
+  };
+
+  const closeWallsGallery = () => setWallsOpen(false);
+
+  const openFabricGallery = (event) => {
+    fabricTriggerRef.current = event.currentTarget;
+    setFabricGalleryKey((value) => value + 1);
+    setFabricOpen(true);
+  };
+
+  const closeFabricGallery = () => setFabricOpen(false);
 
   const renderGalleryCard = (card, className, onOpen) => (
     <li key={card.id} className={`solutions__card ${className}`}>
@@ -255,6 +283,22 @@ function Solutions() {
               card,
               "solutions__card--nishi",
               openNishiGallery,
+            );
+          }
+
+          if (card.opensWallsGallery) {
+            return renderGalleryCard(
+              card,
+              "solutions__card--walls",
+              openWallsGallery,
+            );
+          }
+
+          if (card.opensFabricGallery) {
+            return renderGalleryCard(
+              card,
+              "solutions__card--fabric",
+              openFabricGallery,
             );
           }
 
@@ -360,6 +404,24 @@ function Solutions() {
         title="Скрытые карнизы и ниши"
         lead="Скрытые ниши позволяют аккуратно разместить карниз: крепления остаются за потолком, а шторы становятся частью интерьера"
         items={NISHI_GALLERY}
+      />
+      <ServiceGalleryModal
+        key={`walls-${wallsGalleryKey}`}
+        open={wallsOpen}
+        onClose={closeWallsGallery}
+        returnFocusRef={wallsTriggerRef}
+        title="Натяжные стены"
+        lead="Натяжные стены аккуратно дополняют интерьер: ровное полотно, подсветка и акцентные решения для жилых комнат и прихожих"
+        items={WALLS_GALLERY}
+      />
+      <ServiceGalleryModal
+        key={`fabric-${fabricGalleryKey}`}
+        open={fabricOpen}
+        onClose={closeFabricGallery}
+        returnFocusRef={fabricTriggerRef}
+        title="Тканевые потолки"
+        lead="Тканевые потолки в наших проектах: матовая поверхность, встроенное освещение и подсветка по периметру"
+        items={FABRIC_GALLERY}
       />
     </section>
   );
