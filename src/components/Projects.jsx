@@ -5,28 +5,28 @@ import "./Projects.css";
 const PROJECTS = [
   {
     id: "hall",
-    src: asset("/images/project-hall.png"),
+    src: asset("/images/project-hall.webp"),
     title: "Геометрия света",
     alt: "Коридор с геометрическими световыми линиями на потолке",
-    width: 1448,
-    height: 1086,
+    width: 1280,
+    height: 960,
     featured: true,
   },
   {
     id: "kitchen",
-    src: asset("/images/project-kitchen.png"),
+    src: asset("/images/project-kitchen.webp"),
     title: "Световые сценарии",
     alt: "Кухня-гостиная с трековым освещением и световыми нишами",
-    width: 1448,
-    height: 1086,
+    width: 1280,
+    height: 960,
   },
   {
     id: "living",
-    src: asset("/images/project-living-room.png"),
+    src: asset("/images/project-living-room.webp"),
     title: "Архитектура потолка",
     alt: "Гостиная с геометрическими световыми линиями на глянцевом потолке",
-    width: 1448,
-    height: 1086,
+    width: 1280,
+    height: 960,
   },
 ];
 

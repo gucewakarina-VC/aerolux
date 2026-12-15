@@ -55,10 +55,11 @@ function Contact() {
         <div className="contact__media">
           <img
             className="contact__photo"
-            src={asset("/images/contact-ceiling.png")}
+            src={asset("/images/contact-ceiling.webp")}
             alt="Натяжной потолок AeroLux со светильниками"
-            width={1024}
-            height={768}
+            width={960}
+            height={720}
+            loading="lazy"
             decoding="async"
           />
         </div>

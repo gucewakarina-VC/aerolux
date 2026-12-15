@@ -71,10 +71,10 @@ const SERVICES = [
     title: "One Vision / Double Vision",
     subtitle: "Рисунок, который меняется со светом",
     cta: "Посмотреть, как работает →",
-    image: asset("/images/hidden-pattern-off.png"),
+    image: asset("/images/hidden-pattern-off.webp"),
     position: "50% 28%",
-    width: 939,
-    height: 1675,
+    width: 720,
+    height: 1284,
     opensVision: true,
   },
   {
@@ -216,6 +216,7 @@ function Solutions() {
           width={card.width}
           height={card.height}
           style={{ objectPosition: card.position }}
+          loading="lazy"
           decoding="async"
         />
         <span className="solutions__shade" aria-hidden="true" />
@@ -318,6 +319,7 @@ function Solutions() {
                     width={card.width}
                     height={card.height}
                     style={{ objectPosition: card.position }}
+                    loading="lazy"
                     decoding="async"
                   />
                   <span className="solutions__shade" aria-hidden="true" />
@@ -349,6 +351,7 @@ function Solutions() {
                 width={card.width ?? 1448}
                 height={card.height ?? 1086}
                 style={{ objectPosition: card.position }}
+                loading="lazy"
                 decoding="async"
               />
               <span className="solutions__shade" aria-hidden="true" />

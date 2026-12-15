@@ -4,23 +4,23 @@ import "./Team.css";
 const SHOTS = [
   {
     className: "team__shot team__shot--main",
-    src: asset("/images/team-installation.png"),
-    width: 1024,
-    height: 768,
+    src: asset("/images/team-installation.webp"),
+    width: 960,
+    height: 720,
     position: "45% 52%",
   },
   {
     className: "team__shot team__shot--top",
-    src: asset("/images/team-lighting.png"),
-    width: 1024,
-    height: 512,
+    src: asset("/images/team-lighting.webp"),
+    width: 960,
+    height: 480,
     position: "58% 42%",
   },
   {
     className: "team__shot team__shot--bottom",
-    src: asset("/images/team-measurement.png"),
-    width: 1774,
-    height: 887,
+    src: asset("/images/team-measurement.webp"),
+    width: 1200,
+    height: 600,
     position: "38% 48%",
   },
 ];

@@ -30,10 +30,11 @@ function Footer() {
             aria-label="AeroLux — на главную"
           >
             <img
-              src={asset("/images/aerolux-logo-transparent.png")}
+              src={asset("/images/aerolux-logo-transparent.webp")}
               alt="AeroLux"
-              width={938}
-              height={827}
+              width={218}
+              height={192}
+              loading="lazy"
               decoding="async"
             />
           </a>
